@@ -76,6 +76,12 @@ For one-off queries:
 :DB vertica://dbadmin@localhost:5433/VMart SELECT current_user();
 ```
 
+## Table helpers
+
+Expanding a table in the dadbod-ui tree exposes the same helper menu you get for PostgreSQL — `List`, `Columns`, `Primary Keys`, `Indexes`, `References`, `Foreign Keys` — but wired to Vertica's catalog. Since Vertica has no traditional indexes, `Indexes` surfaces `v_catalog.projections` instead:
+
+![Running the Indexes helper to list a table's Vertica projections](demo/projections.gif)
+
 ## Configuration
 
 ```lua

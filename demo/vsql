@@ -68,10 +68,26 @@ emit_customer_list() {
 EOF
 }
 
+emit_projections() {
+  # The 'Indexes' helper: Vertica has no traditional indexes, so the plugin
+  # surfaces v_catalog.projections instead. A super projection plus two
+  # segmented buddy projections is the typical shape.
+  cat <<'EOF'
+ projection_schema |     projection_name      | anchor_table_name  | is_super_projection | is_segmented | create_type
+-------------------+--------------------------+--------------------+---------------------+--------------+--------------
+ public            | customer_dimension_super | customer_dimension | t                   | f            | CREATE TABLE
+ public            | customer_dimension_b0    | customer_dimension | f                   | t            | DESIGNER
+ public            | customer_dimension_b1    | customer_dimension | f                   | t            | DESIGNER
+(3 rows)
+EOF
+}
+
 if   [[ "$low" == *v_catalog.schemata* ]]; then
   emit_schemas
 elif [[ "$low" == *v_catalog.tables* ]]; then
   emit_tables
+elif [[ "$low" == *v_catalog.projections* ]]; then
+  emit_projections
 elif [[ "$low" == *limit\ 200* || "$low" == select\ \** ]]; then
   emit_customer_list
 else
