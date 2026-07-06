@@ -1,4 +1,7 @@
-Output demo/projections.gif
+# Source for the static demo/projections.png. Regenerate with:
+#   vhs demo/projections.tape
+#   ffmpeg -y -sseof -1 -i /tmp/projections.gif -update 1 -frames:v 1 demo/projections.png
+Output /tmp/projections.gif
 Require nvim
 
 Set Shell zsh

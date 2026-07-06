@@ -80,7 +80,7 @@ For one-off queries:
 
 Expanding a table in the dadbod-ui tree exposes the same helper menu you get for PostgreSQL — `List`, `Columns`, `Primary Keys`, `Indexes`, `References`, `Foreign Keys` — but wired to Vertica's catalog. Since Vertica has no traditional indexes, `Indexes` surfaces `v_catalog.projections` instead:
 
-![Running the Indexes helper to list a table's Vertica projections](demo/projections.gif)
+![The Indexes helper listing a table's Vertica projections](demo/projections.png)
 
 ## Configuration
 
