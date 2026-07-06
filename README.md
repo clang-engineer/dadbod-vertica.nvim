@@ -4,6 +4,8 @@
 
 Lets you connect to Vertica with the same URL-driven workflow you already use for PostgreSQL/MySQL in dadbod and [dadbod-ui](https://github.com/kristijanhusak/vim-dadbod-ui) — schema browsing, query buffers, result splits, completion.
 
+![dadbod-vertica.nvim browsing a Vertica schema tree in dadbod-ui and running a table query](demo/demo.gif)
+
 ## Requirements
 
 - [vim-dadbod](https://github.com/tpope/vim-dadbod)

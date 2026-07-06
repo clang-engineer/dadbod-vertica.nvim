@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Demo-only stub for the vsql client. It answers ONLY the queries that
+# dadbod-vertica.nvim issues while browsing the schema tree, returning a
+# VMart-shaped (Vertica's official example schema) synthetic result set so the
+# README demo GIF can render deterministically without a live Vertica server.
+#
+# The real plugin code path (URL parse -> command build -> schema-tree
+# injection -> helper queries) runs unchanged; only this backend is faked.
+
+set -euo pipefail
+
+sql=""
+file=""
+prev=""
+for arg in "$@"; do
+  case "$prev" in
+    -c) sql="$arg" ;;
+    -f) file="$arg" ;;
+  esac
+  prev="$arg"
+done
+[ -n "$file" ] && sql="$(cat "$file")"
+
+low="$(printf '%s' "$sql" | tr '[:upper:]' '[:lower:]')"
+
+emit_schemas() {
+  # schemes_query: single column, unaligned (-A). Header first, (N rows) last.
+  printf '%s\n' \
+    'schema_name' \
+    'online_sales' \
+    'public' \
+    'store' \
+    '(3 rows)'
+}
+
+emit_tables() {
+  # schemes_tables_query: schema|table pairs, ORDER BY 1,2.
+  printf '%s\n' \
+    'table_schema|table_name' \
+    'online_sales|call_center_dimension' \
+    'online_sales|online_page_dimension' \
+    'online_sales|online_sales_fact' \
+    'public|customer_dimension' \
+    'public|date_dimension' \
+    'public|employee_dimension' \
+    'public|product_dimension' \
+    'public|promotion_dimension' \
+    'public|shipping_dimension' \
+    'public|vendor_dimension' \
+    'public|warehouse_dimension' \
+    'store|store_dimension' \
+    'store|store_orders_fact' \
+    'store|store_sales_fact' \
+    '(14 rows)'
+}
+
+emit_customer_list() {
+  # A 'List' helper result, vsql default aligned format.
+  cat <<'EOF'
+ customer_key | customer_name    | customer_city | customer_state | customer_since
+--------------+------------------+---------------+----------------+----------------
+            1 | Alice Kim        | Seoul         | KR             | 2019-03-14
+            2 | Brian Cho        | Busan         | KR             | 2020-07-02
+            3 | Chloe Park       | Incheon       | KR             | 2021-01-19
+            4 | Daniel Lee       | Daegu         | KR             | 2021-11-30
+            5 | Erin Jung        | Gwangju       | KR             | 2022-05-08
+(5 rows)
+EOF
+}
+
+if   [[ "$low" == *v_catalog.schemata* ]]; then
+  emit_schemas
+elif [[ "$low" == *v_catalog.tables* ]]; then
+  emit_tables
+elif [[ "$low" == *limit\ 200* || "$low" == select\ \** ]]; then
+  emit_customer_list
+else
+  # Unknown query: empty result set, still shaped so the parser is happy.
+  printf '%s\n' '?column?' '(0 rows)'
+fi
