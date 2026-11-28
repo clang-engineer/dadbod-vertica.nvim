@@ -84,29 +84,11 @@ Expanding a table in the dadbod-ui tree exposes the same helper menu you get for
 
 ## Configuration
 
-```lua
-require("dadbod-vertica").setup({
-  vsql = "vsql",  -- absolute path if vsql is not on $PATH
-})
-```
-
-Or set it directly via vimscript:
-
-```vim
-let g:dadbod_vertica_vsql = '/opt/vertica/bin/vsql'
-```
+See [Configuration in the README](../README.md#configuration).
 
 ## Authentication
 
-Pick one of:
-
-| Method | Notes |
-|--------|-------|
-| `vertica://user:password@host/db` URL | Simplest. Password ends up in `ps` output — fine for local/throwaway, avoid for shared machines |
-| `VSQL_PASSWORD` env var | Set in your shell rc. Single password for all connections |
-| vsql interactive prompt | Works for `:DB <url>` interactive mode; will hang on non-interactive query buffers |
-
-URL credentials win over env vars.
+See [Authentication in the README](../README.md#authentication).
 
 ## Installing vsql
 
