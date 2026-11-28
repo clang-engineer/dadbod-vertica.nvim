@@ -38,6 +38,41 @@ vim.g.dbs = {
 
 Run `:DBUIToggle`. Avoid passwords in URLs on shared machines.
 
+## Table helpers
+
+Expanding a table in the dadbod-ui tree exposes the same helper menu you get for PostgreSQL — `List`, `Columns`, `Primary Keys`, `Indexes`, `References`, `Foreign Keys` — but wired to Vertica's catalog. Since Vertica has no traditional indexes, `Indexes` surfaces `v_catalog.projections` instead:
+
+![The Indexes helper listing a table's Vertica projections](demo/projections.png)
+
+
+## Configuration
+
+```lua
+require("dadbod-vertica").setup({
+  vsql = "vsql",  -- absolute path if vsql is not on $PATH
+})
+```
+
+Or set it directly via vimscript:
+
+```vim
+let g:dadbod_vertica_vsql = '/opt/vertica/bin/vsql'
+```
+
+
+## Authentication
+
+Pick one of:
+
+| Method | Notes |
+|--------|-------|
+| `vertica://user:password@host/db` URL | Simplest. Password ends up in `ps` output — fine for local/throwaway, avoid for shared machines |
+| `VSQL_PASSWORD` env var | Set in your shell rc. Single password for all connections |
+| vsql interactive prompt | Works for `:DB <url>` interactive mode; will hang on non-interactive query buffers |
+
+URL credentials win over env vars.
+
+
 [Full manual](docs/manual.md) — installation alternatives, authentication, configuration, and limitations (including the dadbod-ui schema-tree patch).
 
 MIT.
